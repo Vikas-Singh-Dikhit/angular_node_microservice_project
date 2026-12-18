@@ -23,3 +23,7 @@ jobs:
         run: |
           npm ci
           node --check app.js
+      - name: Run unit tests
+        if: matrix.service == 'api-gateway'
+        working-directory: ${{ matrix.service }}
+        run: npm test
