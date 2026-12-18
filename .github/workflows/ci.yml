@@ -1,0 +1,25 @@
+name: Microservices CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [ api-gateway, auth-service, user-service, admin-service ]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install and syntax check
+        working-directory: ${{ matrix.service }}
+        run: |
+          npm ci
+          node --check app.js
